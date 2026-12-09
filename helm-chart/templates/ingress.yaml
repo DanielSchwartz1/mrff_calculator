@@ -9,6 +9,7 @@ metadata:
     # Traefik: <namespace>-<middleware name>@kubernetescrd
     traefik.ingress.kubernetes.io/router.middlewares: portfolio-prod-mrff-calculator-redirect-https@kubernetescrd
 spec:
+  ingressClassName: nginx
   tls:
   - hosts:
     - calculator.mrfinancialfreedom.com
