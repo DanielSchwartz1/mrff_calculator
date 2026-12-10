@@ -4,6 +4,12 @@ on:
   push:
     branches: [ main ]
     tags: [ '*.*.*' ]
+  # Weekly rebuild (Monday 04:00 UTC) so new base-image and Alpine security fixes
+  # are picked up even when the page itself doesn't change.
+  schedule:
+    - cron: '0 4 * * 1'
+  # "Run workflow" button in the GitHub Actions tab
+  workflow_dispatch:
 
 # Least privilege for the workflow token
 permissions:
@@ -42,6 +48,8 @@ jobs:
         with:
           context: .
           push: true
+          pull: true        # always fetch the newest base image
+          no-cache: true    # re-run "apk upgrade" on every build
           tags: |
             ${{ steps.reg.outputs.image }}:dev
             ${{ steps.reg.outputs.image }}:${{ github.sha }}
